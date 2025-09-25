@@ -1,0 +1,1 @@
+int authMode = 0;

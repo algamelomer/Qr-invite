@@ -1,0 +1,2 @@
+/Users/ibrahimelgendy/Mobile_Develop/QR_Invite_App/android/app/.cxx/RelWithDebInfo/rp696z5d/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+/Users/ibrahimelgendy/Mobile_Develop/QR_Invite_App/android/app/.cxx/RelWithDebInfo/rp696z5d/armeabi-v7a/CMakeFiles/edit_cache.dir
