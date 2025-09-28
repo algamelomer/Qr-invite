@@ -1,0 +1,44 @@
+buildscript {
+
+// Updated Kotlin to the version from the warning
+ext.kotlin_version = '2.2.10'
+repositories {
+google()
+mavenCentral()
+}
+dependencies {
+// Updated Android Gradle Plugin to the version from the warning
+classpath 'com.android.tools.build:gradle:8.6.0'
+classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+}
+}
+// Replace your entire allprojects block with this one
+allprojects {
+configurations.all {
+resolutionStrategy {
+force 'androidx.core:core:1.12.0'
+force 'androidx.core:core-ktx:1.12.0'
+}
+}
+repositories {
+google()
+mavenCentral()
+}
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+project.buildDir = "${rootProject.buildDir}/${project.name}"
+afterEvaluate {
+android {
+compileSdkVersion 36
+}
+}
+}
+subprojects {
+project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+delete rootProject.buildDir
+}
