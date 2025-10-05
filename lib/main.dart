@@ -16,26 +16,38 @@ import 'package:invite_app/view/screens/splash/splash_screen.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:showcaseview/showcaseview.dart';
 import '../utils/themes/colors.dart';
+import 'dart:async';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await AppTranslations().loadTranslations();
-  await GetStorage.init();
-  await dotenv.load(fileName: ".env");
-  await Firebase.initializeApp();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  GetIt.instance.registerSingleton<GlobalKey<NavigatorState>>(
-      GlobalKey<NavigatorState>());
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
-  PlatformDispatcher.instance.onError = (error, stack) {
+void main() {
+  runZonedGuarded<Future<void>>(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    await AppTranslations().loadTranslations();
+    await GetStorage.init();
+    await dotenv.load(fileName: ".env");
+    await Firebase.initializeApp();
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    GetIt.instance.registerSingleton<GlobalKey<NavigatorState>>(
+        GlobalKey<NavigatorState>());
+
+    // Your existing FlutterError handler
+    FlutterError.onError = (errorDetails) {
+      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+    };
+
+    // Your existing PlatformDispatcher handler
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+
+    runApp(const MyApp());
+  }, (error, stack) {
+    // This block catches any errors that might have been missed
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
-  runApp(const MyApp());
+  });
 }
 
 class MyApp extends StatefulWidget {
@@ -63,16 +75,27 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-  void _navigateToHome() {
+  // In _MyAppState
+
+void _navigateToHome() {
+  // Use the global key to access the navigator's state
+  final navigatorState = GetIt.instance<GlobalKey<NavigatorState>>().currentState;
+
+  // Check if the navigator is available before trying to use it
+  if (navigatorState != null) {
     // Navigate to Home Screen
-    Navigator.pushAndRemoveUntil(
-      context,
+    navigatorState.pushAndRemoveUntil(
       MaterialPageRoute(
-          builder: (context) =>
-              const SplashScreen()), // Change to your actual HomeScreen
+        builder: (context) => const SplashScreen(), // Change to your actual HomeScreen
+      ),
       (route) => false,
     );
+  } else {
+    // Optional: Log an error if the navigator state is null for some reason
+    print("Error: Navigator state is null, cannot navigate.");
+    // You could also report this non-fatal issue to Crashlytics
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -83,9 +106,11 @@ class _MyAppState extends State<MyApp> {
       builder: (context, child) {
         return GlobalLoaderOverlay(
           useDefaultLoading: false,
-          overlayWidgetBuilder: (val) => const Center(
-            child: CircularProgressIndicator(
-              color: Colors.black,
+          overlayWidgetBuilder: (val) => SizedBox.expand(
+            child: const Center(
+              child: CircularProgressIndicator(
+                color: Colors.black,
+              ),
             ),
           ),
           child: ShowCaseWidget(

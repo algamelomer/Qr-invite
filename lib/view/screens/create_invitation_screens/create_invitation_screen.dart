@@ -187,6 +187,11 @@ class _CreateInvitationScreenState extends State<CreateInvitationScreen> {
                                               await provider.fillInvitationData(
                                                   invitationInformation);
                                             }
+                                            // If the item has a 100% discount, bypass payment flow
+                                            if (provider.itemModel.discount >= 100) {
+                                              provider.PayFreeOrder();
+                                              return;
+                                            }
                                             if (provider.user.phone == '966531333006' ||
                                                 provider.user.phone ==
                                                     '966530000000' ||

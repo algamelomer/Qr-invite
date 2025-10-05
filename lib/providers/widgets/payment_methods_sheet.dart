@@ -21,10 +21,10 @@ openPaymentBottomSheet(InvitationProvider provider) {
                 decoration: BoxDecoration(
                     color: const Color(0x667F7F7F),
                     borderRadius: BorderRadius.circular(8))),
-            const SizedBox(height: 16),
-            Flexible(
-                child: SafeArea(
-                    child: Padding(
+      const SizedBox(height: 16),
+      Expanded(
+        child: SafeArea(
+          child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
