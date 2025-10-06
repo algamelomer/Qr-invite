@@ -212,5 +212,7 @@
     "InvitationNameView": "شكل الدعوة",
     "SelectColor": "اختر اللون",
     "SelectFont": "اختر نوع الخط",
-    "SelectNameLocation": "اختر مكان الاسم"
+    "SelectNameLocation": "اختر مكان الاسم",
+    "Subtotal": "المجموع الفرعي",
+    "Discount": "خصم (@percent%)"
 }

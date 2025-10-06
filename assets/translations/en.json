@@ -216,5 +216,7 @@
     "InvitationNameView": "Invitation View",
     "SelectColor": "Select Color",
     "SelectFont": "Select Font",
-    "SelectNameLocation": "Select Name Location"
+    "SelectNameLocation": "Select Name Location",
+    "Subtotal": "Subtotal",
+    "Discount": "Discount (@percent%)"
 }
